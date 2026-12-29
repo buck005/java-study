@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>java-study-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>java-study-parent</name>
+    <description>前端工程师 Java 学习工程：按阶段拆分的可运行示例</description>
+
+    <properties>
+        <!-- 需要 JDK 21 及以上：虚拟线程、Record 模式匹配等示例依赖它 -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+    </properties>
+
+    <modules>
+        <module>stage-01-basic</module>
+        <module>stage-02-oop</module>
+        <module>stage-03-corelib</module>
+        <module>stage-04-concurrency</module>
+        <module>stage-05-modernjava</module>
+        <module>stage-06-database</module>
+        <module>stage-07-web</module>
+        <module>stage-08-springboot</module>
+        <module>stage-09-middleware</module>
+    </modules>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

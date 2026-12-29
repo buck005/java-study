@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 父工程统一管理 Java 版本（release 21）、编码与插件版本，这里不再重复声明 -->
+    <parent>
+        <groupId>com.javastudy</groupId>
+        <artifactId>java-study-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-02-oop</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>stage-02-oop</name>
+    <description>阶段 2：封装、继承、多态、接口与工厂、equals/hashCode、枚举、内部类、反射与注解（纯 JDK）</description>
+</project>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javastudy</groupId>
+        <artifactId>java-study-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-06-database</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>stage-06-database</name>
+    <description>阶段 6：SQL 脚本与练习、JDBC CRUD/事务、手写迷你 ORM（理解 MyBatis 原理）</description>
+
+    <dependencies>
+        <!--
+            MySQL 驱动只在运行期需要：
+            - 代码里没有直接 import com.mysql.*，只通过 DriverManager 按 URL 找驱动；
+            - 所以 scope 用 runtime，编译期完全不需要这个 jar。
+            没有数据库的同学仍然可以编译并通过迷你 ORM 部分学习，见 README。
+        -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.4.0</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+</project>

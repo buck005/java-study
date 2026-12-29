@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 阶段 5 示例只用 JDK 自带 API，所以没有任何 dependencies -->
+    <parent>
+        <groupId>com.javastudy</groupId>
+        <artifactId>java-study-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-05-modernjava</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>stage-05-modernjava</name>
+    <description>阶段 5：Lambda、Stream、Optional、Record、sealed、switch 模式匹配、文本块</description>
+</project>

@@ -1,0 +1,40 @@
+# ============================================================================
+# 阶段 9 依赖的中间件：只有 Redis 一个。
+#
+# 启动（在 stage-09-middleware 目录下执行）：
+#     docker compose up -d          # 后台启动
+#     docker compose ps             # 看是否 healthy / running
+#     docker compose logs -f redis  # 看日志（Ctrl+C 只退出日志，不停容器）
+# 验证：
+#     docker compose exec redis redis-cli ping   # 期望输出 PONG
+# 停止：
+#     docker compose down           # 停止并删除容器（数据卷保留）
+#     docker compose down -v        # 连数据卷一起删（缓存数据全丢）
+#
+# 没有 Docker 的替代方案：
+#     1) 本机安装：brew install redis && brew services start redis
+#     2) 不想装任何东西：直接启动本项目也能跑，缓存/锁相关接口会降级并打印引导日志
+#        （application.yml 里 redis 超时设成了 1s，不会让请求一直卡住）
+# ============================================================================
+services:
+  redis:
+    # 7-alpine：镜像小、启动快，足够覆盖本阶段用到的全部命令
+    image: redis:7-alpine
+    container_name: stage09-redis
+    ports:
+      # 左边是本机端口（应用默认连 6379），右边是容器内端口
+      - "6379:6379"
+    # appendonly yes：开启 AOF 持久化，重启容器后缓存还在，方便观察 TTL 行为
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      # 把数据目录挂到命名卷，容器删了数据还在（docker compose down -v 才会清）
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis-data:

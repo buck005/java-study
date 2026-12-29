@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-01-basic/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-01-basic/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-02-oop/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-02-oop/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-03-corelib/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-03-corelib/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-04-concurrency/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-04-concurrency/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-05-modernjava/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-05-modernjava/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-06-database/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-06-database/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-07-web/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-07-web/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-08-springboot/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/stage-09-middleware/src/main/java" charset="UTF-8" />
+  </component>
+</project>

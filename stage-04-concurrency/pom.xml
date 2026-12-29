@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 继承工程根目录的父 pom，统一 JDK 21 与编码设置 -->
+    <parent>
+        <groupId>com.javastudy</groupId>
+        <artifactId>java-study-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-04-concurrency</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>stage-04-concurrency</name>
+    <description>阶段 4：并发编程与 JVM 基础（纯 JDK，无第三方依赖）</description>
+
+    <!-- 本阶段刻意不引入任何第三方依赖：并发与 JVM 的知识点全部用 JDK 自带 API 演示，
+         这样你可以只用 javac 就完整跑通，排查问题时也不会被框架隐藏细节。 -->
+</project>

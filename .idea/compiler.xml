@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="stage-06-database" />
+        <module name="stage-07-web" />
+        <module name="stage-08-springboot" />
+        <module name="stage-05-modernjava" />
+        <module name="stage-04-concurrency" />
+        <module name="stage-09-middleware" />
+        <module name="stage-03-corelib" />
+        <module name="stage-01-basic" />
+        <module name="stage-02-oop" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="java-study-parent" options="-parameters" />
+      <module name="stage-01-basic" options="-parameters" />
+      <module name="stage-02-oop" options="-parameters" />
+      <module name="stage-03-corelib" options="-parameters" />
+      <module name="stage-04-concurrency" options="-parameters" />
+      <module name="stage-05-modernjava" options="-parameters" />
+      <module name="stage-06-database" options="-parameters" />
+      <module name="stage-07-web" options="-parameters" />
+      <module name="stage-08-springboot" options="-parameters" />
+      <module name="stage-09-middleware" options="-parameters" />
+    </option>
+  </component>
+</project>

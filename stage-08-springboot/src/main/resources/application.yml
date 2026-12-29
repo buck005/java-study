@@ -1,0 +1,112 @@
+# ============================================================================
+# 阶段 8 的应用配置：一个文件替代了以前一堆 XML + web.xml + jdbc.properties
+#
+# 【观察点】
+# 1. 缩进是 YAML 的语法，不是排版：同级必须对齐，冒号后要有一个空格。
+# 2. 这里的每一行几乎都对应一个 Spring Boot 自动配置类的属性（DataSourceProperties、
+#    H2ConsoleProperties、MybatisProperties……），IDE 里能点到对应的类。
+# 3. 配置的优先级（高 -> 低）：命令行参数 > 环境变量 > application-{profile}.yml
+#    > application.yml > 代码里的默认值。
+# ============================================================================
+
+server:
+  # 端口：被占用时改成 8081，或启动时加 --server.port=8081
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: stage-08-springboot
+
+  # ---------------------------------------------------------------------------
+  # 数据源：H2 内存数据库。进程退出即销毁，所以不需要用户本机安装 MySQL。
+  #
+  # URL 里三个参数的含义：
+  #   mem:javastudy   数据库名，同一 JVM 内共享；不同名字就是不同的库
+  #   DB_CLOSE_DELAY=-1  最后一个连接关闭后不销毁数据库（否则连接池一空闲数据就没了）
+  #   MODE=MySQL      兼容模式，让 LIMIT/CONCAT/AUTO_INCREMENT 这类 MySQL 语法可用
+  #
+  # 换成真实 MySQL 时，把 url 改成 jdbc:mysql://localhost:3306/javastudy，
+  # driver-class-name 改成 com.mysql.cj.jdbc.Driver，并加上 mysql-connector-j 依赖即可。
+  # ---------------------------------------------------------------------------
+  datasource:
+    url: "jdbc:h2:mem:javastudy;DB_CLOSE_DELAY=-1;MODE=MySQL"
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      # HikariCP 是 Boot 默认连接池；学习项目不需要大池子
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: stage08-pool
+
+  # H2 自带的可视化控制台（一个 Web 页面），只用于开发调试
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        # 允许通过控制台执行任意 SQL，仅限本地开发库
+        web-allow-others: false
+
+  # ---------------------------------------------------------------------------
+  # 启动时自动执行 schema.sql（建表）和 data.sql（造数据）。
+  # mode 有三个值：never 不执行 / embedded 仅内嵌库执行（默认）/ always 永远执行。
+  # 这里显式写 always，避免以后换成 MySQL 时"表不存在"的困惑。
+  # 顺序固定：先 schema-locations，再 data-locations。
+  # ---------------------------------------------------------------------------
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+
+  # Jackson 的全局序列化规则（前端联调时关注点：null 字段会不会返回、时间格式、时区）
+  jackson:
+    time-zone: GMT+8
+    default-property-inclusion: always
+    serialization:
+      # 时间输出成 ISO-8601 字符串而不是时间戳数字
+      write-dates-as-timestamps: false
+
+# ============================================================================
+# MyBatis 配置
+#   map-underscore-to-camel-case：把 created_at 自动映射到 createdAt（省掉一堆 AS 别名）
+#   log-impl：SQL 日志的实现。Slf4jImpl 会走 application 的日志系统，
+#             配合下面的 logging.level 打印完整 SQL 与参数（StdOutImpl 会直接 System.out，不好控级别）
+# ============================================================================
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    # 查询结果为 null 时也调用 setter（对 Map 结果有意义，实体类保持默认即可）
+    call-setters-on-nulls: true
+
+# ============================================================================
+# 自定义配置：用 @Value("${app.xxx}") 或 @ConfigurationProperties(prefix="app") 读取
+# 真实项目里敏感信息（token、数据库密码）不要写进仓库，用环境变量占位：
+#   token: ${APP_AUTH_TOKEN:javastudy-token-2026}
+# ============================================================================
+app:
+  greeting: 你好，Spring Boot 世界
+  auth:
+    # 访问 /api/users 相关接口必须在请求头带 X-Token: 这个值
+    token: javastudy-token-2026
+
+# ============================================================================
+# 日志级别：root 只打 info，自己的代码开 debug 便于观察
+# 常见级别：TRACE < DEBUG < INFO < WARN < ERROR < OFF
+# mapper 包开 debug，MyBatis 才会把 SQL 与参数打出来（生产环境建议关掉或改 INFO）
+# ============================================================================
+logging:
+  level:
+    root: info
+    com.javastudy.stage08: debug
+    com.javastudy.stage08.mapper: debug
+    org.springframework.web: info
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

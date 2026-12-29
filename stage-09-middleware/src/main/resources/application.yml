@@ -1,0 +1,52 @@
+# ============================================================================
+# 阶段 9 配置。这里的每一个 key 都能在代码里找到对应的读取点（@Value），
+# 改配置就等于改行为，不需要改代码。
+# ============================================================================
+server:
+  # 和阶段 7 保持一致，方便复用同一套 curl 习惯
+  port: 8080
+
+spring:
+  application:
+    name: stage-09-middleware
+
+  # Redis 连接配置。注意：Spring Boot 3 起前缀是 spring.data.redis（2.x 是 spring.redis），
+  # 写成老前缀不会报错，只会「静默不生效」——这是升级时最常见的坑。
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # 命令超时：没装 Redis 时，请求不会无限等待，1 秒后抛 RedisConnectionFailureException，
+      # 由 UserCacheService / RateLimitInterceptor / RedisLockService 捕获并降级。
+      # 这就是「本机可能没有 Redis，但服务必须能启动、接口不能 500」的关键配置。
+      timeout: 1s
+      connect-timeout: 1s
+      # lettuce 是 Boot 默认客户端（线程安全、基于 Netty）；jedis 是阻塞式老客户端
+      client-type: lettuce
+      lettuce:
+        shutdown-timeout: 100ms
+
+app:
+  jwt:
+    # HS256 要求密钥至少 256 位（32 字节），短了 jjwt 会抛 WeakKeyException。
+    # 当前值 48 字节，仅用于教学。
+    # 生产环境必须从环境变量/配置中心注入，绝不能提交进 Git：
+    #     secret: ${JWT_SECRET}
+    secret: "java-study-stage-09-middleware-hs256-secret-2026"
+    # token 有效期（秒）。3600 = 1 小时；越小越安全，但用户需要更频繁地重新登录
+    expire-seconds: 3600
+  rate-limit:
+    # 固定窗口限流阈值：同一身份（登录用户按用户名，未登录按 IP）+ 同一 URI，
+    # 在 window-seconds 秒内最多放行 limit 次，超过返回 429。
+    # 阈值故意设得比正常调试流量大，避免跟着 README 敲命令时被自己限流。
+    limit: 50
+    window-seconds: 10
+
+logging:
+  level:
+    root: info
+    # 本工程的包用 debug，能看到缓存命中/未命中、降级、限流这些关键分支
+    com.javastudy.stage09: debug
+    # Redis 客户端在连不上时自己会打一堆 WARN 堆栈，这里压到 warn 便于阅读
+    org.springframework.data.redis: warn
+    org.springframework.security: info

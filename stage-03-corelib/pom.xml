@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 指向根工程，编译级别、编码等公共配置都继承自父 pom -->
+    <parent>
+        <groupId>com.javastudy</groupId>
+        <artifactId>java-study-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-03-corelib</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>stage-03-corelib</name>
+    <description>阶段 3：核心类库（字符串、数字与 BigDecimal、日期时间、集合、HashMap 原理、泛型、异常、IO/NIO）</description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+    </properties>
+
+    <!--
+        刻意不引入任何第三方依赖：
+        这一阶段的目标是把 JDK 自带类库用熟，加了 Lombok / Guava 反而看不清 JDK 的原始行为。
+    -->
+</project>

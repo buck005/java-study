@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        与阶段 1~7 最大的差别：parent 不再指向工程根 pom，而是 Spring Boot 官方 BOM。
+
+        为什么换 parent？
+        1. spring-boot-starter-parent 内部 import 了 spring-boot-dependencies 这份"版本清单"，
+           把 Spring、Jackson、Tomcat、H2、JUnit 等 300+ 个依赖的版本都锁死了。
+           所以下面所有 <dependency> 都不写 <version>，想升级 Spring Boot 只改 parent 的版本号。
+        2. 它顺带配置好了 maven-compiler-plugin（UTF-8、-parameters）、surefire、
+           spring-boot-maven-plugin 的 repackage 目标等，属于"约定优于配置"。
+        3. <relativePath/> 显式留空，意思是"不要在本地目录往上找 parent pom，直接去仓库解析"。
+           如果不留空，Maven 会默认去找 ../pom.xml（也就是工程根 pom），导致配方打架。
+
+        代价：无法再继承根 pom 里的 <properties>，所以 java.version 要在这里重新声明。
+        收益：这个模块可以脱离根工程单独构建（mvn package 只依赖本地仓库）。
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.javastudy</groupId>
+    <artifactId>stage-08-springboot</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>stage-08-springboot</name>
+    <description>阶段 8：Spring 全家桶 —— IoC/DI、MVC、AOP、事务、事件、异步、定时任务（H2 内存库，零外部依赖）</description>
+
+    <properties>
+        <!-- spring-boot-starter-parent 会把它翻译成 maven.compiler.release=21 -->
+        <java.version>21</java.version>
+        <!-- MyBatis 官方 starter 不在 Spring Boot 的版本清单里，必须自己写版本号 -->
+        <mybatis-spring-boot.version>3.0.4</mybatis-spring-boot.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            Web 场景启动器：一条依赖带进来 Spring MVC、内嵌 Tomcat、Jackson。
+            对照前端：相当于 npm i express，但连 HTTP 服务器、JSON 序列化、路由表都一起给你了。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            参数校验：提供 Hibernate Validator 实现 + jakarta.validation-api。
+            有了它，@NotBlank/@Email 这类注解才会真正生效；不加这条依赖，注解等于注释。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            AOP：提供 AspectJ 注解（@Aspect/@Around）与 Spring AOP 的自动代理基础设施。
+            注意：它引的是 aspectjweaver（只做注解解析与切入点匹配），不是完整 AspectJ 编译器，
+            所以切面只能拦"Spring 容器里的 Bean 的外部调用"，类内部自调用拦不到。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
+        <!--
+            MyBatis 官方 Spring Boot starter：自动装配 SqlSessionFactory、SqlSessionTemplate，
+            并把 @Mapper 接口注册成 Bean。3.x 版本对应 Spring Boot 3.x / jakarta 命名空间。
+        -->
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>${mybatis-spring-boot.version}</version>
+        </dependency>
+
+        <!--
+            H2 内存数据库：runtime 作用域表示"编译期代码里不 import 它的类，只在运行时需要驱动"。
+            项目启动时自动建库建表，进程退出数据就没了 —— 学习项目最省事的选择，不需要装 MySQL。
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 测试：JUnit 5 + AssertJ + MockMvc + spring-test，Spring Boot 3.5 默认已包含 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                打"可执行 jar"的插件：mvn package 后生成 target/stage-08-springboot-1.0.0.jar，
+                里面自带内嵌 Tomcat，java -jar 即可运行（前端可以类比 ncc/esbuild 打出的单文件产物）。
+                mvn spring-boot:run 也是这个插件提供的目标。
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
