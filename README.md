@@ -2,6 +2,9 @@
 
 按 [JAVA_LEARNING_ROADMAP.md](JAVA_LEARNING_ROADMAP.md) 的路线逐阶段落地，**每个阶段一个独立目录**，每个目录都有：
 
+> 可视化导图：[JAVA_LEARNING_MINDMAP.html](JAVA_LEARNING_MINDMAP.html)（浏览器打开，可展开/折叠、搜索知识点、点文件名直达代码）
+> Mermaid 版导图：[JAVA_LEARNING_MINDMAP.md](JAVA_LEARNING_MINDMAP.md)（GitHub / VS Code / Typora 中直接渲染）
+
 - `README.md`：本节学习目标、文件导读、运行方式、动手任务、自测题（引导式学习的主体）
 - `src/main/java/.../Main.java`：统一入口，按顺序跑完本节所有示例
 - 若干 `Demo` 类：每个类只讲一个知识点，注释写清「为什么」而不只是「是什么」

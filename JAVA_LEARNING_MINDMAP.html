@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java 学习路线思维导图</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2c; --panel2:#1c2536; --line:#2c3850;
+    --txt:#e6ebf5; --txt2:#a8b4c8; --txt3:#74829a;
+    --accent:#4ea1ff; --ok:#3ddc97; --warn:#ffb454; --danger:#ff6b81;
+    --tag-basic:#4ea1ff; --tag-core:#8b7bff; --tag-hard:#ff6b81;
+    --tag-db:#3ddc97; --tag-web:#ffb454; --tag-fw:#ff8b5e;
+    --tag-adv:#5ad1d1; --tag-prj:#c792ea; --tag-side:#9aa7bd;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 15% -10%, #1b2740 0%, var(--bg) 55%) fixed;
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Segoe UI,sans-serif;
+    font-size:14px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  header{padding:34px 40px 18px; border-bottom:1px solid var(--line); background:rgba(15,20,32,.7); backdrop-filter:blur(8px); position:sticky; top:0; z-index:20}
+  h1{margin:0 0 8px; font-size:22px; letter-spacing:.5px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--txt2); font-size:13px}
+  .sub b{color:var(--txt); font-weight:600}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px}
+  button{
+    background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:8px;
+    padding:7px 13px; font-size:13px; cursor:pointer; transition:.15s; font-family:inherit;
+  }
+  button:hover{border-color:var(--accent); color:#fff; transform:translateY(-1px)}
+  input[type=search]{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--txt);
+    padding:7px 12px; font-size:13px; width:260px; outline:none; font-family:inherit;
+  }
+  input[type=search]:focus{border-color:var(--accent)}
+  .hint{color:var(--txt3); font-size:12px}
+  main{padding:26px 40px 90px}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:22px; color:var(--txt3); font-size:12px}
+  .legend i{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle}
+
+  /* 树结构 */
+  .tree{font-size:13.5px}
+  .children{margin-left:14px; padding-left:20px; border-left:1px dashed var(--line)}
+  .node{position:relative; margin:6px 0}
+  .node::before{
+    content:""; position:absolute; left:-20px; top:17px; width:16px; height:1px; background:var(--line);
+  }
+  .tree > .node::before{display:none}
+  .row{display:flex; align-items:flex-start; gap:8px; padding:5px 8px; border-radius:8px; cursor:pointer; transition:.12s}
+  .row:hover{background:var(--panel)}
+  .caret{
+    flex:0 0 14px; width:14px; color:var(--txt3); font-size:10px; line-height:22px; text-align:center;
+    transition:transform .15s; user-select:none;
+  }
+  .collapsed > .row .caret{transform:rotate(0deg)}
+  .node:not(.collapsed) > .row .caret{transform:rotate(90deg)}
+  .node.leaf > .row .caret{visibility:hidden}
+  .txt{flex:1 1 auto; min-width:0}
+  .t{font-weight:600; color:var(--txt)}
+  .d{color:var(--txt2); font-size:12.5px; margin-top:2px}
+  .code{
+    display:inline-block; margin-top:5px; margin-right:6px; padding:2px 7px; border-radius:5px;
+    background:#10192a; border:1px solid var(--line); color:#8fc7ff; font-size:11.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; text-decoration:none;
+  }
+  .code:hover{border-color:var(--accent); color:#fff}
+  .tag{
+    flex:0 0 auto; font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid currentColor;
+    line-height:18px; opacity:.9; white-space:nowrap; margin-top:1px;
+  }
+  .tag-basic{color:var(--tag-basic)} .tag-core{color:var(--tag-core)}
+  .tag-hard{color:var(--tag-hard)} .tag-db{color:var(--tag-db)}
+  .tag-web{color:var(--tag-web)} .tag-fw{color:var(--tag-fw)}
+  .tag-adv{color:var(--tag-adv)} .tag-prj{color:var(--tag-prj)}
+  .tag-side{color:var(--tag-side)} .tag-ready{color:#9aa7bd}
+
+  .node.collapsed > .children{display:none}
+
+  /* 阶段根节点 */
+  .lvl1 > .row{background:var(--panel); border:1px solid var(--line); padding:9px 12px}
+  .lvl1 > .row .t{font-size:15px}
+  .lvl1 > .row:hover{border-color:var(--accent)}
+  .root > .row{background:linear-gradient(90deg,#1d2b45,#16203a); border:1px solid #35507d; padding:12px 14px}
+  .root > .row .t{font-size:17px; color:#fff}
+
+  mark{background:#ffd166; color:#1a1a1a; border-radius:3px; padding:0 2px}
+  .node.hit > .row{box-shadow:inset 0 0 0 1px rgba(255,209,102,.55)}
+  .searching .node{opacity:.32}
+  .searching .node.hit, .searching .node.hit-ancestor{opacity:1}
+  footer{color:var(--txt3); font-size:12px; padding:0 40px 40px}
+  @media (max-width:720px){
+    header,main,footer{padding-left:16px; padding-right:16px}
+    input[type=search]{width:100%}
+    .children{margin-left:6px; padding-left:14px}
+    .node::before{left:-14px; width:10px}
+  }
+  @media print{
+    body{background:#fff; color:#000}
+    header{position:static; background:#fff}
+    button,input{display:none}
+    .node.collapsed > .children{display:block}
+    .code{border-color:#999; color:#036}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Java 学习路线 · <span>从语言基础到 Spring 框架</span></h1>
+  <div class="sub">12 个阶段 ｜ <b>9 个可运行代码模块</b> ｜ 3 个实战/进阶任务清单 ｜ 面向有前端经验的工程师</div>
+  <div class="toolbar">
+    <button onclick="expandAll()">展开全部</button>
+    <button onclick="collapseToStages()">折叠到阶段</button>
+    <button onclick="collapseAll()">全部折叠</button>
+    <input type="search" id="q" placeholder="搜索：HashMap / 事务 / JWT / 死锁 …" oninput="doSearch(this.value)">
+    <span class="hint" id="hint">点击节点展开/折叠，点击蓝色文件名打开对应代码</span>
+  </div>
+</header>
+
+<main>
+  <div class="legend">
+    <span><i style="background:var(--tag-basic)"></i>语法与语言</span>
+    <span><i style="background:var(--tag-core)"></i>核心类库</span>
+    <span><i style="background:var(--tag-hard)"></i>难点（并发/JVM）</span>
+    <span><i style="background:var(--tag-db)"></i>数据库</span>
+    <span><i style="background:var(--tag-web)"></i>Web</span>
+    <span><i style="background:var(--tag-fw)"></i>框架</span>
+    <span><i style="background:var(--tag-adv)"></i>进阶</span>
+    <span><i style="background:var(--tag-prj)"></i>实战</span>
+    <span><i style="background:var(--tag-side)"></i>方法与规范</span>
+  </div>
+  <div class="tree" id="tree"></div>
+</main>
+
+<footer>
+  说明：思维导图内容与 <code>JAVA_LEARNING_ROADMAP.md</code>、各阶段 <code>README.md</code> 及实际代码文件一一对应；代码路径为相对仓库根目录的相对链接。
+</footer>
+
+<script>
+/* ============================================================
+   数据：每个节点 = { t: 标题, d: 说明, tag: 标签, code: [代码/文件],
+                    children: [子节点] }
+   层级约定：根 → 阶段 → 知识模块 → 具体示例/文件
+   ============================================================ */
+const DATA = {
+  t: 'Java 学习路线（前端工程师版）',
+  d: '主线：语言基础 → 核心类库 → 并发/JVM → 现代特性 → 数据库 → Web → Spring 全家桶 → 中间件 → 实战。原则：一阶段一验收，代码跟着路线走。',
+  tag: 'side', tagText: '总览',
+  children: [
+
+    /* ---------------- 阶段 0 ---------------- */
+    {
+      t: '阶段 0　环境与工具链', tag: 'ready', tagText: '准备',
+      d: '目标：能编译、能打包、能调试、能提交代码。这一阶段不写业务代码，但决定后面所有练习能否跑起来。',
+      children: [
+        { t: 'JDK 版本选择', d: 'JDK 21 LTS（推荐，生态最稳）或 JDK 25 LTS；理解 LTS 与 EA 的区别，配置 JAVA_HOME，验证 java -version / javac -version。' },
+        { t: 'IDEA', d: '社区版足够；掌握断点、条件断点、Evaluate Expression、查看调用栈、Debug 多线程。' },
+        { t: 'Maven', d: '坐标 groupId/artifactId/version、pom.xml、依赖作用域、生命周期 clean/compile/test/package、mvn dependency:tree 排冲突、镜像源加速。' },
+        { t: 'Git 与工程规范', d: '分支策略、.gitignore（target/ 不提交）；命名、包结构、Javadoc、阿里巴巴 Java 开发手册速览。' },
+        { t: '验收标准', d: '命令行编译运行 HelloWorld；用 Maven 建工程并 mvn package 成功；能说清 jar 与 war 的区别。' }
+      ]
+    },
+
+    /* ---------------- 阶段 1 ---------------- */
+    {
+      t: '阶段 1　Java 语法基础', tag: 'basic', tagText: '基础',
+      d: '模块 stage-01-basic（零第三方依赖）。入口 Main.java 按 7 步依次演示，边跑边读注释。',
+      code: ['stage-01-basic/README.md', 'stage-01-basic/src/main/java/com/javastudy/stage01/Main.java'],
+      children: [
+        { t: '变量与数据类型', d: '8 种基本类型、字面量与下划线、自动/强制类型转换与精度丢失、int 溢出、var 类型推断、字段与局部变量的默认值差异。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/VariableDemo.java'] },
+        { t: '运算符', d: '整数除法与负数取模的坑、++/--（k = k++ 陷阱）、逻辑短路与非短路副作用、位运算做权限位、三元表达式的隐式拆箱 NPE、instanceof 模式匹配。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/OperatorDemo.java'] },
+        { t: '流程控制', d: 'if/else、switch 穿透、switch 表达式（-> 与 yield）、for/while/do-while、break/continue、带标签的 break。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/FlowControlDemo.java'] },
+        { t: '数组', d: '一维/锯齿二维数组、length、Arrays 工具类（toString/sort/copyOf/fill）、越界异常、数组是对象（改内容可见 / 换引用不可见）。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/ArrayDemo.java'] },
+        { t: '方法与值传递', d: '重载（静态分派）、可变参数与 null 坑、递归（阶乘/斐波那契，与迭代对比）、Java 只有值传递的四组对照。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/MethodDemo.java'] },
+        { t: '字符串入门', d: '不可变性、字符串常量池与 == 陷阱、编译期折叠、循环拼接 vs StringBuilder 的 nanoTime 对比、常用 API。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/basics/StringBasicDemo.java'] },
+        { t: '动手练习（6 题）', d: '闰年判断、九九乘法表、数组去重排序、单词反转、递归斐波那契、二维数组转置；答案在同文件末尾「参考答案」区。',
+          code: ['stage-01-basic/src/main/java/com/javastudy/stage01/practice/Stage01Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 2 ---------------- */
+    {
+      t: '阶段 2　面向对象', tag: 'basic', tagText: '基础',
+      d: '模块 stage-02-oop。重点是把「面向接口编程」和 equals/hashCode 契约真正吃透，这是后续读框架源码的基础。',
+      code: ['stage-02-oop/README.md', 'stage-02-oop/src/main/java/com/javastudy/stage02/Main.java'],
+      children: [
+        { t: '封装', d: 'private 字段 + 构造器校验 + setter 业务校验（余额不允许为负）、final 字段、toString。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/account/Account.java'] },
+        { t: '继承与抽象类', d: 'extends、@Override、super、抽象类 + final 模板方法、多态数组遍历、向上/向下转型与 ClassCastException。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/inheritance/InheritanceDemo.java'] },
+        { t: '多态、接口与工厂', d: '接口含抽象方法/default/static 方法、工厂 + 策略替代 if-else、新增实现无需改调用方、运行时用匿名类新增渠道。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/polymorphism/PolymorphismDemo.java'] },
+        { t: 'Object 契约', d: '== 与 equals 的区别、只重写 equals 导致 HashSet 出现重复元素、hashCode 与哈希桶的关系、Integer 缓存 -128~127 陷阱。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/objectmethod/EqualsHashCodeDemo.java'] },
+        { t: '枚举', d: '枚举本质是类、带 code/desc 字段与静态查找、用 switch 实现状态机流转、EnumMap / EnumSet（range、complementOf）。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/enums/OrderStatus.java'] },
+        { t: '内部类', d: '成员/静态/局部/匿名内部类，以及它们被 Lambda 与方法引用简化的对照。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/innerclass/InnerClassDemo.java'] },
+        { t: '反射与注解', d: '三种获取 Class、反射创建对象/调用私有方法、自定义 @MyDoc 并读取、10 万次调用性能对比——解释框架为什么离不开反射。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/reflect/ReflectionDemo.java'] },
+        { t: '动手练习（5 题）', d: '接口+两实现+工厂、重写 equals/hashCode 让对象去重、枚举状态机、反射打印字段值、匿名 Comparator 与 Lambda 对比。',
+          code: ['stage-02-oop/src/main/java/com/javastudy/stage02/practice/Stage02Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 3 ---------------- */
+    {
+      t: '阶段 3　核心类库', tag: 'core', tagText: '核心',
+      d: '模块 stage-03-corelib。集合与 HashMap 原理是面试与实战的双高频，务必配合输出读懂每一步。',
+      code: ['stage-03-corelib/README.md', 'stage-03-corelib/src/main/java/com/javastudy/stage03/Main.java'],
+      children: [
+        { t: 'String 深入', d: '不可变性的实现、常量池与 intern、编译期折叠、循环拼接的平方级拷贝量、split(".") 陷阱、UTF-8 与 GBK 乱码成因。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/string/StringDemo.java'] },
+        { t: '包装类与 BigDecimal', d: '装箱拆箱、Integer 缓存、null 拆箱 NPE、0.1+0.2 误差、divide 必须指定精度与舍入模式、金额分摊余数补差。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/number/BigDecimalAndWrapperDemo.java'] },
+        { t: '日期时间', d: 'LocalDate/LocalDateTime/Instant 互转、Duration 与 Period、DateTimeFormatter（yyyy 与 YYYY 的区别）、时区与夏令时、旧 Date/SimpleDateFormat 的三大问题。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/datetime/DateTimeDemo.java'] },
+        { t: 'List', d: 'ArrayList 与 LinkedList 底层差异、remove(int) 陷阱、subList 是视图、Arrays.asList 定长、List.of 不可变且不接受 null。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/collection/ListDemo.java'] },
+        { t: 'Set', d: 'HashSet 去重依赖 equals+hashCode（四种组合反例）、LinkedHashSet 保序、TreeSet 的 Comparable/Comparator、compareTo 与 equals 不一致。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/collection/SetDemo.java'] },
+        { t: 'Map', d: 'getOrDefault / computeIfAbsent / merge / compute、四种遍历、LinkedHashMap 顺序、TreeMap 区间查询、按值排序。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/collection/MapDemo.java'] },
+        { t: 'HashMap 原理', d: '自写 SimpleHashMap 打表：扰动函数、桶定位 (n-1)&hash、哈希碰撞、0.75 阈值扩容 16→32 的搬迁过程、树化规则。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/collection/HashMapPrincipleDemo.java'] },
+        { t: '迭代器与 fail-fast', d: '手写迭代器、for-each 反糖、ConcurrentModificationException 复现（含删最后一个不报错的侥幸）、iterator.remove / removeIf 正确写法。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/collection/IteratorDemo.java'] },
+        { t: '泛型', d: '泛型类/方法/接口、类型擦除证明、擦除导致的 ClassCastException、PECS 通配符、数组协变 ArrayStoreException、用 Class<T> 令牌绕开 new T()。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/generics/GenericsDemo.java'] },
+        { t: '异常体系', d: 'Throwable 体系图、受检 vs 非受检、finally 吞异常、try-with-resources 的 FIFO 关闭与 suppressed、异常链与包装重抛、为什么禁用 printStackTrace。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/exception/ExceptionDemo.java'] },
+        { t: 'IO', d: 'File 操作、字节流 4KB 分块复制、缓冲流读写中文、转换流指定编码、序列化与 serialVersionUID、transient。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/io/IoDemo.java'] },
+        { t: 'NIO', d: 'Path/Files 常用 API、Files.walk 遍历、目录递归删除、Channel + ByteBuffer 的 position/limit/flip/clear、transferTo 零拷贝。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/nio/NioDemo.java'] },
+        { t: '动手练习（6 题）', d: '词频统计排序、List 去重保序、分组求和、BigDecimal 金额分摊守恒、统计 .java 文件行数、自定义异常 + try-with-resources。',
+          code: ['stage-03-corelib/src/main/java/com/javastudy/stage03/practice/Stage03Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 4 ---------------- */
+    {
+      t: '阶段 4　并发编程与 JVM', tag: 'hard', tagText: '难点',
+      d: '模块 stage-04-concurrency。本路线最难的阶段：所有示例都做了超时或 daemon 兜底，可以放心反复运行观察输出。',
+      code: ['stage-04-concurrency/README.md', 'stage-04-concurrency/src/main/java/com/javastudy/stage04/Main.java'],
+      children: [
+        { t: '线程基础', d: '三种创建方式、六种状态实测、join、interrupt 与中断标志恢复、sleep 与 wait 的区别。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/basic/ThreadBasicsDemo.java'] },
+        { t: '原子性与可见性', d: 'count++ 竞态 → synchronized 修复；volatile 可见性前后对比；volatile 不保证原子性；对象锁 vs 类锁。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/sync/SynchronizedVolatileDemo.java'] },
+        { t: '死锁', d: '复现死锁并用 ThreadMXBean 检测打印线程栈；三种修复：固定加锁顺序、缩小锁粒度、tryLock 超时。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/sync/DeadlockDemo.java'] },
+        { t: '显式锁与 Condition', d: 'lock/tryLock/lockInterruptibly/unlock 必须 finally、可重入 holdCount、公平锁、Condition 实现有界队列生产者-消费者。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/lock/ReentrantLockDemo.java'] },
+        { t: '线程池', d: '七参数逐行注释、core→queue→max→拒绝的提交顺序、AbortPolicy 抛异常、自定义 ThreadFactory、Executors 的 OOM 风险、CPU/IO 密集型参数估算。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/pool/ThreadPoolDemo.java'] },
+        { t: 'ThreadLocal', d: '线程独立副本、线程池复用导致读到上个任务的脏数据、必须 remove、弱 key 强 value 的泄漏链路、InheritableThreadLocal 的局限。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/tool/ThreadLocalDemo.java'] },
+        { t: '并发工具与容器', d: 'CountDownLatch、CyclicBarrier 复用、Semaphore 限流、Atomic vs LongAdder、ConcurrentHashMap.computeIfAbsent 只算一次、CopyOnWriteArrayList 快照迭代。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/tool/ConcurrentToolsDemo.java'] },
+        { t: 'CompletableFuture', d: 'thenApply/thenCompose/thenCombine、exceptionally/handle、allOf/anyOf、orTimeout、自建线程池（类头附 Promise 对照表）。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/future/CompletableFutureDemo.java'] },
+        { t: '虚拟线程', d: 'Thread.ofVirtual()、10 万虚拟线程 vs 200 条平台线程的耗时与内存对比、不要池化、pinning 与 CPU 密集场景的边界。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/virtual/VirtualThreadDemo.java'] },
+        { t: 'JVM 基础', d: '运行时内存区域、捕获 StackOverflowError、类加载器层级与双亲委派、GC 分代与收集器、jps/jstack/jmap/jstat/Arthas 排查清单。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/jvm/JvmBasicsDemo.java'] },
+        { t: '动手练习（5 题）', d: '两线程交替打印 1~100、并发调用 3 个模拟接口汇总、Semaphore 限制 3 并发、BlockingQueue 生产者消费者、修复可见性 bug。',
+          code: ['stage-04-concurrency/src/main/java/com/javastudy/stage04/practice/Stage04Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 5 ---------------- */
+    {
+      t: '阶段 5　现代 Java 特性（8 → 21）', tag: 'core', tagText: '核心',
+      d: '模块 stage-05-modernjava。核心是从「循环 + 临时变量」切换到「声明式流式处理」的思维。',
+      code: ['stage-05-modernjava/README.md', 'stage-05-modernjava/src/main/java/com/javastudy/stage05/Main.java'],
+      children: [
+        { t: 'Lambda 与函数式接口', d: '自定义 @FunctionalInterface、四大内置接口及变体、四种方法引用、Lambda 的 this 指向外层、变量捕获必须 effectively final。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/lambda/LambdaDemo.java'] },
+        { t: 'Stream', d: '创建/中间/终端操作、惰性求值现场证明、流不可复用、Collectors 全家桶、装箱开销、并行流四类陷阱。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/stream/StreamDemo.java'] },
+        { t: 'Optional', d: 'ofNullable/map/flatMap、orElse（必求值）与 orElseGet（惰性）的打印对比、五条反模式（不要当字段/参数）。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/optional/OptionalDemo.java'] },
+        { t: 'Record', d: '自动生成构造器/访问器/equals/hashCode/toString、紧凑构造器做校验与防御性拷贝、实现接口参与多态、做分组统计载体。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/record/RecordDemo.java'] },
+        { t: 'sealed 与模式匹配', d: 'sealed interface + permits 封闭体系、instanceof 模式匹配、switch + record 解构、when 守卫、嵌套解构遇 null 是不匹配而非 NPE。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/modern/PatternMatchingDemo.java'] },
+        { t: '文本块', d: '""" 语法与公共缩进剥离规则、\\s 保留行尾空格、formatted 模板、SQL/JSON 可读性对比（文本块不解决注入）。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/modern/TextBlockDemo.java'] },
+        { t: '动手练习（6 题）', d: '词频 Top3、TreeMap 分组均值、sealed+switch 面积计算、Optional 改写嵌套 null、flatMap 拍平、方法引用改写。',
+          code: ['stage-05-modernjava/src/main/java/com/javastudy/stage05/practice/Stage05Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 6 ---------------- */
+    {
+      t: '阶段 6　数据库与持久化', tag: 'db', tagText: '数据库',
+      d: '模块 stage-06-database。迷你 ORM 部分零依赖可直接跑；JDBC 部分需要 MySQL（未配置 DB_URL 时会打印引导并跳过，不会报错）。',
+      code: ['stage-06-database/README.md', 'stage-06-database/src/main/java/com/javastudy/stage06/Main.java'],
+      children: [
+        { t: '表设计（7 张表）', d: 'user/account/category/product/stock/orders/order_item：主键、唯一索引、复合索引、逻辑删除、金额 DECIMAL；每张表注释写清设计理由与索引选择原因，并说明为什么不用物理外键。',
+          code: ['stage-06-database/src/main/resources/sql/schema.sql'] },
+        { t: '模拟数据', d: '每表 5~10 条中文数据，覆盖待支付/已取消/下架/库存告急；订单总额与明细合计自洽，可用于对账练习。',
+          code: ['stage-06-database/src/main/resources/sql/data.sql'] },
+        { t: 'SQL 练习（20 题 + 5 组 EXPLAIN）', d: '聚合/分组 having/多表 JOIN/COUNT(DISTINCT)/窗口函数取每组 TopN/时间范围；EXPLAIN 覆盖主键命中、最左前缀、索引失效三连（列上函数、前置 %、隐式类型转换）。',
+          code: ['stage-06-database/src/main/resources/sql/queries.sql'] },
+        { t: 'JDBC CRUD', d: 'DriverManager 取连接、PreparedStatement 增删改查、自增主键回填、ResultSet 映射、addBatch/executeBatch、资源关闭顺序。',
+          code: ['stage-06-database/src/main/java/com/javastudy/stage06/jdbc/JdbcCrudDemo.java'] },
+        { t: '事务', d: '关闭自动提交、转账扣款+入账、异常回滚、原子扣减 WHERE balance >= ?、Savepoint 局部回滚。',
+          code: ['stage-06-database/src/main/java/com/javastudy/stage06/jdbc/TransactionDemo.java'] },
+        { t: 'SQL 注入与防护', d: '字符型/数字型/删表三种注入的展开、预编译「结构先定、参数后传」的阻断原理、MyBatis #{} 与 ${} 的边界（ORDER BY 需白名单）。',
+          code: ['stage-06-database/src/main/java/com/javastudy/stage06/jdbc/SqlInjectionDemo.java'] },
+        { t: '手写迷你 ORM', d: '@Table/@Column/@Id + 反射读写字段 + 拼 INSERT/SELECT/UPDATE + ResultSet 映射，最后逐条对照 MyBatis 的实现——理解框架并不神秘。',
+          code: ['stage-06-database/src/main/java/com/javastudy/stage06/miniorm/SimpleOrm.java'] },
+        { t: '动手练习', d: '5 条业务 SQL（品类 Top3、城市买家数、近 7 天金额、未支付明细、低库存）、实现分页查询、给 MiniORM 加 delete、5 道索引/事务自测题。',
+          code: ['stage-06-database/src/main/java/com/javastudy/stage06/practice/Stage06Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 7 ---------------- */
+    {
+      t: '阶段 7　Web 与 HTTP 基础', tag: 'web', tagText: 'Web',
+      d: '模块 stage-07-web。用内嵌 Tomcat 手写 Servlet，把「一个 HTTP 请求到底经过什么」搞清楚，再学 Spring MVC 才不是背注解。',
+      code: ['stage-07-web/README.md', 'stage-07-web/src/main/java/com/javastudy/stage07/Main.java'],
+      children: [
+        { t: '内嵌 Tomcat 启动', d: '手动创建 Tomcat 实例、setPort、addWebapp、注册 Servlet/Filter/Listener、端口占用提示、shutdown hook 优雅停机，启动后打印全部 curl 示例。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/Main.java'] },
+        { t: 'Servlet 生命周期', d: 'init/service/destroy 打印、单例多线程（成员变量不能放请求级状态）、输出 HTML。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/servlet/HelloServlet.java'] },
+        { t: 'REST 接口', d: '内存 Map 实现 5 个端点、手写 pathInfo 解析、Jackson 解析请求体、统一响应、400/404/201 状态码，并说明手写有多繁琐（引出 Spring MVC）。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/servlet/UserServlet.java'] },
+        { t: 'Filter', d: '日志过滤器（traceId + 耗时 + X-Trace-Id 响应头）与 CORS 过滤器（OPTIONS 预检直接 204），并讲清 Filter 与 Spring 拦截器的区别。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/filter/LogFilter.java'] },
+        { t: 'Listener', d: 'ServletContextListener 初始化假数据到 ServletContext、销毁时清理，理解应用级生命周期。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/listener/AppLifecycleListener.java'] },
+        { t: 'JSON 与统一响应', d: 'ObjectMapper 单例、JavaTimeModule、时间格式、忽略未知字段；Result 统一响应体 code/message/data。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/util/JsonUtil.java'] },
+        { t: '动手练习（3 题）', d: '给用户列表加分页、给创建接口加参数校验、把响应封装抽成工具方法（含自检用例）。',
+          code: ['stage-07-web/src/main/java/com/javastudy/stage07/practice/Stage07Practice.java'] }
+      ]
+    },
+
+    /* ---------------- 阶段 8 ---------------- */
+    {
+      t: '阶段 8　Spring 全家桶', tag: 'fw', tagText: '框架',
+      d: '模块 stage-08-springboot。Spring Boot 3.5 + MyBatis + H2，mvn spring-boot:run 即可启动，不需要装数据库。',
+      code: ['stage-08-springboot/README.md', 'stage-08-springboot/src/main/java/com/javastudy/stage08/Stage08Application.java'],
+      children: [
+        { t: '启动类与自动配置', d: '@SpringBootApplication = @Configuration + @EnableAutoConfiguration + @ComponentScan；@MapperScan、@EnableAsync、@EnableScheduling 的作用。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/Stage08Application.java'] },
+        { t: 'IoC / DI 与分层', d: 'Controller → Service → Mapper 三层职责、构造器注入、Bean 生命周期与作用域、循环依赖与三级缓存。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/service/impl/UserServiceImpl.java'] },
+        { t: '统一响应与全局异常', d: 'Result / ErrorCode / BizException / @RestControllerAdvice：分别处理业务异常、参数校验失败、请求体解析失败，兜底只返回通用文案不外泄堆栈。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/common/GlobalExceptionHandler.java'] },
+        { t: '参数校验', d: '@Valid + Jakarta Validation（@NotBlank/@Email/@Min/@Max）、分组校验概念、UserQuery 的分页边界修正。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/dto/UserCreateRequest.java'] },
+        { t: '持久层 MyBatis', d: '注解 SQL + 字符串数组形式的动态 SQL（<script> 写法）、@Param、useGeneratedKeys 回填主键、下划线转驼峰。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/mapper/UserMapper.java'] },
+        { t: '声明式事务', d: '@Transactional(rollbackFor) 与 readOnly、事务传播、类尾列出 5 种事务失效场景（自调用、非 public、异常被吞等）。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/service/impl/UserServiceImpl.java'] },
+        { t: '拦截器与跨域', d: 'WebMvcConfig 注册 AuthInterceptor、CORS 配置（allowedOriginPatterns）、OPTIONS 放行、401 JSON 返回；讲清拦截器与 Filter 的执行顺序。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/config/WebMvcConfig.java'] },
+        { t: 'AOP', d: '自定义 @LogExecution + @Around 打印方法名/参数/耗时/返回值、JDK 动态代理 vs CGLIB、同类自调用导致切面失效。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/aop/LogAspect.java'] },
+        { t: '事件 / 异步 / 定时', d: '业务里串起全家桶：创建用户 → 发布 UserCreatedEvent → 监听器 → @Async 发欢迎邮件；@Scheduled 心跳任务。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/listener/UserEventListener.java'] },
+        { t: '配置与测试', d: 'application.yml（H2 内存库、H2 控制台、MyBatis 日志、自定义 token）、schema.sql/data.sql 自动初始化；MockMvc 三个用例（分页/创建/校验失败）。',
+          code: ['stage-08-springboot/src/main/resources/application.yml', 'stage-08-springboot/src/test/java/com/javastudy/stage08/UserControllerTest.java'] },
+        { t: '动手任务（5 项）', d: '加分页排序参数、按年龄区间查询、@LogExecution 只记录慢请求、把 H2 换成 MySQL、用 @TransactionalEventListener 改造成事务提交后发邮件。',
+          code: ['stage-08-springboot/src/main/java/com/javastudy/stage08/practice/SpringBootPractice.md'] }
+      ]
+    },
+
+    /* ---------------- 阶段 9 ---------------- */
+    {
+      t: '阶段 9　中间件与工程化', tag: 'adv', tagText: '进阶',
+      d: '模块 stage-09-middleware。Redis 不可用时服务仍能启动、认证照常可用，依赖 Redis 的能力会安全降级并打印引导。',
+      code: ['stage-09-middleware/README.md', 'stage-09-middleware/docker-compose.yml'],
+      children: [
+        { t: '认证链路', d: 'SecurityFilterChain（STATELESS、关闭 csrf、放行登录）、JWT 过滤器插在 UsernamePasswordAuthenticationFilter 之前、401/403 两个出口。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/config/SecurityConfig.java'] },
+        { t: 'JWT 工具', d: 'jjwt 0.12 新 API（signWith/verifyWith/parseSignedClaims）、密钥长度要求、过期时间、生产环境从环境变量注入。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/auth/JwtUtil.java'] },
+        { t: 'RBAC 权限', d: '登录换 token、@PreAuthorize("hasRole(ADMIN)") + @EnableMethodSecurity、普通用户与管理员访问同一接口的不同结果。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/controller/ProfileController.java'] },
+        { t: 'Redis 缓存', d: 'StringRedisTemplate 缓存用户 JSON（TTL + 空值缓存防穿透）、崩溃时降级查库并返回 source=db-fallback、先更新库再删缓存。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/cache/UserCacheService.java'] },
+        { t: '分布式锁', d: 'setIfAbsent + 过期时间、Lua 脚本 compare-and-delete、为什么必须校验 value、20 并发扣库存恰好 10 次成功。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/lock/RedisLockService.java'] },
+        { t: '限流', d: '基于 Redis 的固定窗口计数（rl:{uri}:{user}）、超阈值返回 429、Redis 挂了降级为本地 ConcurrentHashMap 计数。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/ratelimit/RateLimitInterceptor.java'] },
+        { t: '测试与部署', d: 'MockMvc 两个用例（无 token 401、登录拿 token 后访问 /api/profile）；docker compose 起 Redis（AOF + healthcheck）。',
+          code: ['stage-09-middleware/src/test/java/com/javastudy/stage09/AuthFlowTest.java'] },
+        { t: '动手任务（5 项）', d: '验证码存 Redis、限流改令牌桶、缓存加随机过期防雪崩、用 Redisson 替换手写锁并对比、缓存与库的最终一致性。',
+          code: ['stage-09-middleware/src/main/java/com/javastudy/stage09/practice/MiddlewarePractice.md'] }
+      ]
+    },
+
+    /* ---------------- 阶段 10 ---------------- */
+    {
+      t: '阶段 10　微服务（进阶）', tag: 'adv', tagText: '进阶',
+      d: '仅有任务清单，不铺代码。前置条件：阶段 8、9 的验收全部通过。',
+      code: ['stage-10-microservice/README.md'],
+      children: [
+        { t: '拆分边界', d: 'DDD 限界上下文、服务与数据库独立、为什么订单服务不能 join 商品表。' },
+        { t: '注册与配置中心', d: 'Nacos/Eureka 注册、Nacos Config 配置管理、实例下线后调用方多久感知。' },
+        { t: '服务间调用', d: 'OpenFeign + LoadBalancer、超时/重试/熔断的配置位置、重试遇上非幂等接口的事故。' },
+        { t: '网关', d: 'Spring Cloud Gateway 统一路由与鉴权、JWT 校验下沉、内部服务信任网关注入的用户信息。' },
+        { t: '分布式事务', d: '本地消息表 + MQ 实现最终一致性；2PC/TCC/Saga 的代价对比。' },
+        { t: '可观测性', d: 'Micrometer Tracing + Zipkin/SkyWalking，用 traceId 定位跨服务慢请求。' }
+      ]
+    },
+
+    /* ---------------- 阶段 11 ---------------- */
+    {
+      t: '阶段 11　综合实战项目', tag: 'prj', tagText: '实战',
+      d: '两个递进项目，验收清单已写好，代码在阶段 8、9 通过后单独生成。',
+      code: ['stage-11-project/README.md'],
+      children: [
+        { t: '项目 B：后台管理系统 API', d: '用户/角色/菜单权限/字典/操作日志；统一响应、分页、权限注解、AOP 操作日志、接口文档、5 个单测 + 3 个接口测试。' },
+        { t: '项目 C：完整业务系统', d: '内容社区 / 电商简化版 / 在线考试三选一：缓存设计、异步解耦、定时任务、文件上传、JWT+RBAC、Docker 部署、压测报告。' },
+        { t: '交付物', d: 'README（架构图 + 表设计 + 接口清单 + 部署步骤）、docker-compose、sql 脚本、分层代码、测试。' }
+      ]
+    },
+
+    /* ---------------- 阶段 12 ---------------- */
+    {
+      t: '阶段 12　进阶方向（长期）', tag: 'adv', tagText: '进阶',
+      d: '一次只挑一条主线，每条都要有可验证的产出，避免停在「看过」。',
+      code: ['stage-12-advanced/README.md'],
+      children: [
+        { t: '源码深入', d: 'Spring refresh() 十二步、三级缓存、AOP 代理创建时机、MyBatis 执行流程、HashMap/ConcurrentHashMap 扩容。' },
+        { t: '性能与稳定性', d: 'JVM 参数与 GC 日志、jstack/jmap/jstat、Arthas、JMeter 压测与瓶颈结论。' },
+        { t: '分布式纵深', d: 'Redisson 看门狗、分布式事务、MQ 原理、分库分表与读写分离。' },
+        { t: '云原生', d: 'Docker → Kubernetes → Helm、GraalVM 原生镜像的收益与限制。' },
+        { t: '其他生态', d: 'Netty、Kotlin、Quarkus/Micronaut、大数据（Flink/Spark）、Android。' }
+      ]
+    },
+
+    /* ---------------- 横向：学习方法 ---------------- */
+    {
+      t: '横向主线　学习方法与迁移心智', tag: 'side', tagText: '方法',
+      d: '每章都按同一节奏推进，横向主题比单个知识点更影响学习效率。',
+      code: ['README.md', 'JAVA_LEARNING_ROADMAP.md'],
+      children: [
+        { t: '单章学习流程', d: '读 README 目标与导读 → 按 Main 顺序运行并对照输出读注释 → 完成 practice 的 TODO → 做自测题（<details> 折叠答案）→ 通过验收再进下一章。' },
+        { t: '前端经验迁移表', d: 'npm→Maven、Promise→CompletableFuture、原型链→类继承、=== →equals、事件循环→多线程阻塞模型、Express→Spring MVC。' },
+        { t: '12 个高频踩坑点', d: 'String 用 equals、包装类缓存、只有值传递、Arrays.asList 定长、HashMap 的 key 必须实现 equals+hashCode、遍历中删除用迭代器、受检异常必须处理、finally 不要 return、金额用 BigDecimal、日期用 java.time、自调用导致事务/切面失效、Long 主键精度丢失。' },
+        { t: '每阶段验收', d: '阶段 1~2 能讲清 equals/hashCode 契约与多态；阶段 3 能画 HashMap 结构；阶段 4 能定位死锁与设线程池参数；阶段 6 能用 EXPLAIN 证明走索引；阶段 8 能从零搭 CRUD 全链路；阶段 9 能落地 JWT+RBAC 与分布式锁。' },
+        { t: '推荐资源', d: 'Oracle Java Tutorials、Spring Guides/Reference、MyBatis 官网、MySQL 手册、Redis 文档；《Java 核心技术 卷 I》《Effective Java》《深入理解 Java 虚拟机》《MySQL 实战 45 讲》。' }
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+   渲染：递归生成 DOM
+   ============================================================ */
+const TAG_CLASS = { ready:'tag-ready', basic:'tag-basic', core:'tag-core', hard:'tag-hard',
+                    db:'tag-db', web:'tag-web', fw:'tag-fw', adv:'tag-adv', prj:'tag-prj', side:'tag-side' };
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildNode(node, level){
+  const el = document.createElement('div');
+  el.className = 'node';
+  if (level === 0) el.classList.add('root');
+  if (level === 1) el.classList.add('lvl1');
+  const hasKids = !!(node.children && node.children.length);
+  if (!hasKids) el.classList.add('leaf');
+
+  const row = document.createElement('div');
+  row.className = 'row';
+
+  const caret = document.createElement('div');
+  caret.className = 'caret';
+  caret.textContent = '▶';
+  row.appendChild(caret);
+
+  const txt = document.createElement('div');
+  txt.className = 'txt';
+
+  const title = document.createElement('div');
+  title.className = 't';
+  title.textContent = node.t;
+  txt.appendChild(title);
+
+  if (node.d){
+    const d = document.createElement('div');
+    d.className = 'd';
+    d.textContent = node.d;
+    txt.appendChild(d);
+  }
+
+  if (node.code && node.code.length){
+    const wrap = document.createElement('div');
+    node.code.forEach(function(p){
+      const a = document.createElement('a');
+      a.className = 'code';
+      a.href = p;
+      a.textContent = p.split('/').pop();
+      a.title = p;
+      a.onclick = function(ev){ ev.stopPropagation(); };
+      wrap.appendChild(a);
+    });
+    txt.appendChild(wrap);
+  }
+
+  row.appendChild(txt);
+
+  if (node.tagText){
+    const tag = document.createElement('span');
+    tag.className = 'tag ' + (TAG_CLASS[node.tag] || 'tag-side');
+    tag.textContent = node.tagText;
+    row.appendChild(tag);
+  }
+
+  el.appendChild(row);
+
+  if (hasKids){
+    const kids = document.createElement('div');
+    kids.className = 'children';
+    node.children.forEach(function(c){ kids.appendChild(buildNode(c, level + 1)); });
+    el.appendChild(kids);
+  }
+
+  row.addEventListener('click', function(){
+    if (hasKids) el.classList.toggle('collapsed');
+  });
+
+  // 记录用于搜索
+  el._searchText = (node.t + ' ' + (node.d || '') + ' ' + ((node.code || []).join(' '))).toLowerCase();
+  return el;
+}
+
+const treeEl = document.getElementById('tree');
+treeEl.appendChild(buildNode(DATA, 0));
+
+/* ============================================================
+   展开 / 折叠
+   ============================================================ */
+function expandAll(){
+  document.querySelectorAll('.node').forEach(function(n){ n.classList.remove('collapsed'); });
+}
+function collapseAll(){
+  document.querySelectorAll('.children').forEach(function(c){
+    c.parentElement.classList.add('collapsed');
+  });
+}
+/* 只保留「阶段」一级展开，阶段内部折叠 */
+function collapseToStages(){
+  document.querySelectorAll('.node').forEach(function(n){
+    if (n.classList.contains('lvl1')) n.classList.remove('collapsed');
+  });
+  document.querySelectorAll('.lvl1 .children').forEach(function(c){
+    c.parentElement.classList.add('collapsed');
+  });
+  document.querySelectorAll('.lvl1 .children .children').forEach(function(c){
+    c.parentElement.classList.add('collapsed');
+  });
+}
+
+/* ============================================================
+   搜索：命中高亮 + 自动展开祖先
+   ============================================================ */
+function clearSearch(){
+  document.body.classList.remove('searching');
+  document.querySelectorAll('.node').forEach(function(n){
+    n.classList.remove('hit','hit-ancestor');
+  });
+  document.querySelectorAll('mark').forEach(function(m){
+    m.replaceWith(document.createTextNode(m.textContent));
+  });
+  document.getElementById('hint').textContent = '点击节点展开/折叠，点击蓝色文件名打开对应代码';
+}
+
+function doSearch(kw){
+  clearSearch();
+  const q = kw.trim().toLowerCase();
+  if (!q) return;
+  document.body.classList.add('searching');
+
+  let count = 0;
+  const all = document.querySelectorAll('.node');
+  all.forEach(function(n){
+    if (n._searchText && n._searchText.indexOf(q) !== -1){
+      n.classList.add('hit');
+      count++;
+      // 展开所有祖先
+      let p = n.parentElement;
+      while (p && p !== treeEl){
+        if (p.classList && p.classList.contains('node')){
+          p.classList.remove('collapsed');
+          p.classList.add('hit-ancestor');
+        }
+        p = p.parentElement;
+      }
+      // 展开自身（让子节点也可见）
+      n.classList.remove('collapsed');
+    }
+  });
+  document.getElementById('hint').textContent = count
+    ? '命中 ' + count + ' 个节点（已自动展开）'
+    : '没有匹配的节点，换个关键词试试';
+}
+
+/* 初始状态：全部展开，方便第一次浏览；之后可用工具栏折叠 */
+expandAll();
+</script>
+</body>
+</html>
